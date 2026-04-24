@@ -5,7 +5,7 @@ function love.load(args)
     timer = 0
     directionQueue = {'right'}
     canMove = true
-    points = {5, 5, 79, 5, 79, 79, 5, 79}
+    snakeHead = love.graphics.newImage("thyluth.png")
 
     snake = {{
         x = 3,
@@ -104,13 +104,19 @@ function love.draw()
         love.graphics.rectangle('line', 0, 0, gridX * cellSize, gridY * cellSize)
 
         for snakeIndex, snakePart in ipairs(snake) do
-            love.graphics.setColor(.851, .824, .769)
-            love.graphics.rectangle('fill', (snakePart.x - 1) * cellSize, (snakePart.y - 1) * cellSize, cellSize,
-                cellSize)
+            if snakeIndex == 1 then
+                love.graphics.setColor(1, 1, 1)
+                love.graphics.draw(snakeHead, (snakePart.x - 1) * cellSize, (snakePart.y - 1) * cellSize)
+            else
+                love.graphics.setColor(.851, .824, .769)
+                love.graphics.rectangle('fill', (snakePart.x - 1) * cellSize, (snakePart.y - 1) * cellSize, cellSize,
+                    cellSize)
+            end
         end
 
         love.graphics.setColor(1, .06, .33)
-        love.graphics.rectangle('fill', (snakeFoodPosition.x - 1) * cellSize, (snakeFoodPosition.y - 1) * cellSize, cellSize, cellSize)
+        love.graphics.rectangle('fill', (snakeFoodPosition.x - 1) * cellSize, (snakeFoodPosition.y - 1) * cellSize,
+            cellSize, cellSize)
     else
         love.graphics.setLineWidth(10)
         love.graphics.setColor(.945, .471, .631)
