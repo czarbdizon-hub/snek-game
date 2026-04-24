@@ -110,8 +110,7 @@ function love.draw()
         end
 
         love.graphics.setColor(1, .06, .33)
-        love.graphics.rectangle('fill', (snakeFoodPosition.x - 1) * cellSize, (snakeFoodPosition.y - 1) * cellSize,
-            cellSize - 1, cellSize - 1)
+        love.graphics.rectangle('fill', (snakeFoodPosition.x - 1) * cellSize, (snakeFoodPosition.y - 1) * cellSize, cellSize, cellSize)
     else
         love.graphics.setLineWidth(10)
         love.graphics.setColor(.945, .471, .631)
