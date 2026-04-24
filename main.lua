@@ -105,8 +105,8 @@ function love.draw()
 
         for snakeIndex, snakePart in ipairs(snake) do
             love.graphics.setColor(.851, .824, .769)
-            love.graphics.rectangle('fill', (snakePart.x - 1) * cellSize, (snakePart.y - 1) * cellSize, cellSize - 1,
-                cellSize - 1)
+            love.graphics.rectangle('fill', (snakePart.x - 1) * cellSize, (snakePart.y - 1) * cellSize, cellSize,
+                cellSize)
         end
 
         love.graphics.setColor(1, .06, .33)
